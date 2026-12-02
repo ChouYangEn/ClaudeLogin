@@ -11,6 +11,7 @@
 - [ ] 2026-11-23 · 額度用完時丟的是 `UsageLimitError` · 下次真的遇到額度用完時記下 `type(e).__name__`、`e.resets` · 是 `ClaudeUsageLimitError`，`resets` 有時間
 - [ ] 2026-11-23 · 新手教學能照著走完 · 找一台新電腦，照 docs/TUTORIAL.md 從頭走一遍 · 每一步「會看到什麼」都對得上；對不上的記下實際畫面交回改教學
 - [ ] 2026-11-23 · 新電腦裝 Claude Code 要不要 Git Bash、PATH 有沒有自動設好 · 在沒裝過 Git 的 Windows 上跑 `irm https://claude.ai/install.ps1 | iex`，重開 PowerShell 後打 `claude --version`；再跑 `claude` 第一次登入 · 記下：有沒有要求先裝 Git／Git Bash（原文）、`claude` 是否直接找得到（找不到時實際裝在哪個資料夾）、第一次執行依序問了哪些問題（佈景主題、登入方式、信任資料夾的實際用詞），交回改教學步驟 3、4
+- [ ] 2026-12-02 · 陌生人照 5 分鐘上手從零安裝 · 找一位沒用過這個套件的人、一台乾淨的電腦（Windows 或 macOS／Linux 皆可），只給他 GitHub 連結，請他照 docs/QUICKSTART.md 走完：前置需求 → 安裝 A／B／C 任一種 → `claude-sub --check --no-ping` → 最小 Python 範例 → `claude-sub "…"` · 不需要問人就能走完；每個指令都照文件的樣子成功；卡住的地方與實際畫面記下來交回改文件
 
 ## 測過了
 
