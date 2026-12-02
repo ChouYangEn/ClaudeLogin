@@ -1,6 +1,12 @@
 # 用 Claude 訂閱（或 API key）在程式裡呼叫 Claude
 
-第一次用？看 [docs/TUTORIAL.md](docs/TUTORIAL.md)
+> **教學從這裡開始**
+> - 會用終端機與 Python：[5 分鐘上手（docs/QUICKSTART.md）](docs/QUICKSTART.md)——安裝、最小範例、命令列、常見錯誤。
+> - 第一次用終端機：[新手教學（docs/TUTORIAL.md）](docs/TUTORIAL.md)——每一步都寫「要打什麼、會看到什麼」。
+>
+> GitHub：<https://github.com/ChouYangEn0401/ClaudeLogin> ·
+> 下載（Releases）：<https://github.com/ChouYangEn0401/ClaudeLogin/releases> ·
+> 回報問題（Issues）：<https://github.com/ChouYangEn0401/ClaudeLogin/issues>
 
 讓你的其他程式呼叫 Claude，可走**已付費的訂閱（Pro / Max）**或 **API key**。
 核心原理是把**官方 Claude Code 執行檔**當子程序呼叫（`claude -p` headless 模式）——
@@ -103,7 +109,7 @@ python claude_subscription.py --format json "分類情緒：這服務爛透了"
 
 **③ 想要「一個指令」→ `pip install` 或用啟動器**
 ```bash
-pip install claude_subscription-0.5.0-py3-none-any.whl
+pip install https://github.com/ChouYangEn0401/ClaudeLogin/releases/download/v0.5.1/claude_subscription-0.5.1-py3-none-any.whl
 claude-sub "你的提示"
 ```
 
@@ -242,7 +248,9 @@ claude-sub --check --no-ping    # 只做靜態檢查，完全不花錢（適合 
 
 **第 4 步：讓它「隨處可用」（三選一）**
 
-1. **pip 安裝（最推薦）**：`pip install claude_subscription-0.5.0-py3-none-any.whl`，
+1. **pip 安裝（最推薦）**：從 [Releases](https://github.com/ChouYangEn0401/ClaudeLogin/releases) 裝 wheel
+   （例：`pip install https://github.com/ChouYangEn0401/ClaudeLogin/releases/download/v0.5.1/claude_subscription-0.5.1-py3-none-any.whl`），
+   或直接 `pip install "git+https://github.com/ChouYangEn0401/ClaudeLogin"`，
    得到全域指令 `claude-sub`。跨平台指令名一致，不用改 PATH。
 2. **啟動器腳本**：把本資料夾加入系統 PATH。**注意 wheel 裡不含這兩個檔**，
    要用得從原始碼資料夾拿：
@@ -647,6 +655,8 @@ python -m venv .venv
 - `pyproject.toml` — 打包設定，`pip install .` 後可用 `claude-sub` 指令。
 - `LICENSE` — MIT。
 - `README.md` — 本說明。
+- `docs/QUICKSTART.md` — 5 分鐘上手（安裝、最小範例、命令列、常見錯誤）。
+- `docs/TUTORIAL.md` — 新手教學（從打開終端機開始，一步一步）。
 
 ---
 

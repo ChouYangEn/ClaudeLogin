@@ -1,7 +1,11 @@
 # 新手教學：用自己的 Claude 訂閱，在程式裡問 Claude 一句話
 
 這份教學寫給**沒什麼電腦概念的人**。照著一步一步做，每一步都寫了「要打什麼」「會看到什麼」「不是這樣怎麼辦」。
-完整的功能說明在 [README](../README.md)。
+完整的功能說明在 [README](../README.md)；已經會用終端機和 Python 的人，看短的 [5 分鐘上手](QUICKSTART.md) 就夠。
+
+> GitHub：<https://github.com/ChouYangEn0401/ClaudeLogin> ·
+> 下載（Releases）：<https://github.com/ChouYangEn0401/ClaudeLogin/releases> ·
+> 回報問題（Issues）：<https://github.com/ChouYangEn0401/ClaudeLogin/issues>
 
 ---
 
