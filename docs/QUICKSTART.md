@@ -1,8 +1,8 @@
 # 5 分鐘上手：claude_subscription
 
-> GitHub：<https://github.com/ChouYangEn0401/ClaudeLogin> ·
-> 下載（Releases）：<https://github.com/ChouYangEn0401/ClaudeLogin/releases> ·
-> 回報問題（Issues）：<https://github.com/ChouYangEn0401/ClaudeLogin/issues>
+> GitHub：<https://github.com/ChouYangEn/ClaudeLogin> ·
+> 下載（Releases）：<https://github.com/ChouYangEn/ClaudeLogin/releases> ·
+> 回報問題（Issues）：<https://github.com/ChouYangEn/ClaudeLogin/issues>
 
 已經會用終端機和 Python 的人看這份就夠。完全沒碰過終端機的話，改看一步一步帶的 [新手教學](TUTORIAL.md)；
 全部功能在 [README](../README.md)。
@@ -63,23 +63,23 @@ python -m venv .venv
 **A. 從 Release 裝打包好的 wheel（最穩，固定版本）**
 
 ```bash
-pip install https://github.com/ChouYangEn0401/ClaudeLogin/releases/download/v0.5.1/claude_subscription-0.5.1-py3-none-any.whl
+pip install https://github.com/ChouYangEn/ClaudeLogin/releases/download/v0.5.1/claude_subscription-0.5.1-py3-none-any.whl
 ```
 
-新版本會出現在 [Releases](https://github.com/ChouYangEn0401/ClaudeLogin/releases) 頁面，把網址換成最新那一版的 `.whl` 就好。
+新版本會出現在 [Releases](https://github.com/ChouYangEn/ClaudeLogin/releases) 頁面，把網址換成最新那一版的 `.whl` 就好。
 
 **B. 直接從 GitHub 裝（主分支最新版，需要電腦有 `git`）**
 
 ```bash
-pip install "git+https://github.com/ChouYangEn0401/ClaudeLogin"
+pip install "git+https://github.com/ChouYangEn/ClaudeLogin"
 # 指定版本：
-pip install "git+https://github.com/ChouYangEn0401/ClaudeLogin@v0.5.1"
+pip install "git+https://github.com/ChouYangEn/ClaudeLogin@v0.5.1"
 ```
 
 **C. clone 下來裝成可編輯模式（想看原始碼、跑測試、用啟動器腳本時）**
 
 ```bash
-git clone https://github.com/ChouYangEn0401/ClaudeLogin
+git clone https://github.com/ChouYangEn/ClaudeLogin
 cd ClaudeLogin
 pip install -e .
 ```
@@ -191,7 +191,7 @@ claude-sub --which       # 偵測到的 claude 執行檔在哪
 | 中文變亂碼 | 主控台編碼 | Windows 先設 `$env:PYTHONUTF8 = "1"`；或改用 `--prompt-file` |
 | 結果像在按量收費 | 電腦設了 `ANTHROPIC_API_KEY` | 預設的訂閱模式會自動忽略它；`claude-sub --check --no-ping` 會列出偵測到的變數 |
 
-其他狀況看 README 的〈踩雷排解〉，還是解決不了就到 [Issues](https://github.com/ChouYangEn0401/ClaudeLogin/issues) 回報
+其他狀況看 README 的〈踩雷排解〉，還是解決不了就到 [Issues](https://github.com/ChouYangEn/ClaudeLogin/issues) 回報
 （**不要貼出 token、憑證檔內容或私人資料**）。
 
 ---
@@ -212,4 +212,4 @@ claude-sub --which       # 偵測到的 claude 執行檔在哪
 - [新手教學](TUTORIAL.md)：每一步都寫「會看到什麼」，適合第一次用終端機的人。
 - [README](../README.md)：agent 模式（讀寫檔案）、隔離模式、串流、省錢技巧、完整參數表。
 - [CHANGELOG](../CHANGELOG.md)：每一版改了什麼。
-- 原始碼與最新版本：<https://github.com/ChouYangEn0401/ClaudeLogin>
+- 原始碼與最新版本：<https://github.com/ChouYangEn/ClaudeLogin>
