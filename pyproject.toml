@@ -31,9 +31,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ChouYangEn0401/ClaudeLogin"
-Repository = "https://github.com/ChouYangEn0401/ClaudeLogin"
-Issues = "https://github.com/ChouYangEn0401/ClaudeLogin/issues"
+Homepage = "https://github.com/ChouYangEn/ClaudeLogin"
+Repository = "https://github.com/ChouYangEn/ClaudeLogin"
+Issues = "https://github.com/ChouYangEn/ClaudeLogin/issues"
 
 [project.scripts]
 claude-sub = "claude_subscription:_main"   # 安裝後可直接用 `claude-sub` 指令
