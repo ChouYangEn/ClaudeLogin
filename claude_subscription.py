@@ -1287,16 +1287,72 @@ def _no_window_kwargs() -> dict:
 
 def _raise_process_failure(returncode: int, stderr: str, stdout: str, *, redact: bool = False):
     """子程序非 0 結束 → 對應的例外。redact=True（隔離模式）：只說結束碼與錯誤類別，不附 stderr 原文。"""
+    # json / stream-json：claude 自己判定的失敗（超過 --max-budget-usd、API 錯誤…）結束碼是 1，
+    # 原因只寫在 stdout 最後那個 result JSON 裡，stderr 常是空的——兩邊都要看，否則使用者只看到空白的 stderr。
+    payload = _last_result_json(stdout)
     if redact:
-        detail = f"claude 子程序失敗 (exit {returncode})。（隔離模式不附 claude 的原始輸出）"
+        detail = f"claude 子程序失敗 (exit {returncode})"
+        if payload:
+            detail += f"：subtype={payload.get('subtype')}"
+        detail += "。（隔離模式不附 claude 的原始輸出）"
     else:
-        detail = f"claude 子程序失敗 (exit {returncode}).\nstderr:\n{(stderr or '').strip()}"
-    if _looks_like_auth_failure(stderr, stdout):
-        raise ClaudeAuthError(detail)
+        detail = f"claude 子程序失敗 (exit {returncode})"
+        if payload:
+            detail += "：" + _payload_reason(payload)
+        if (stderr or "").strip():
+            detail += f"\nstderr:\n{stderr.strip()}"
+        elif not payload and (stdout or "").strip():
+            detail += f"\nstdout:\n{stdout.strip()[-1000:]}"
+    if (payload or {}).get("api_error_status") in (401, 403) or _looks_like_auth_failure(stderr, stdout):
+        raise _with_payload(ClaudeAuthError(detail), payload)
     limit = _usage_limit(f"{stderr or ''} {(stdout or '')[-2000:]}", redact=redact)
     if limit is not None:
         raise limit
-    raise ClaudeError(detail)
+    raise _with_payload(ClaudeError(detail), payload)
+
+
+def _last_result_json(stdout: str) -> Optional[dict]:
+    """stdout 的最後一個 JSON 物件（json 模式＝整包；stream-json 模式＝最後一行的 result 事件），沒有就 None。"""
+    text = (stdout or "").strip()
+    if not text:
+        return None
+    for chunk in (text, text.splitlines()[-1]):
+        try:
+            data = json.loads(chunk)
+        except (json.JSONDecodeError, IndexError):
+            continue
+        if isinstance(data, dict):
+            return data
+    return None
+
+
+def _payload_reason(payload: dict) -> str:
+    """claude result JSON 的失敗原因整理成一行：subtype、errors（或 result）、api_error_status、已花費。"""
+    parts = [f"subtype={payload.get('subtype')}"]
+    errs = payload.get("errors")
+    if errs:
+        parts.append("; ".join(str(e) for e in (errs if isinstance(errs, list) else [errs])))
+    elif payload.get("is_error") and payload.get("result"):
+        parts.append(str(payload.get("result"))[:300])
+    if payload.get("api_error_status"):
+        parts.append(f"api_error_status={payload.get('api_error_status')}")
+    if payload.get("total_cost_usd"):
+        parts.append(f"已花費 ${float(payload['total_cost_usd']):.4f}")
+    return "，".join(parts)
+
+
+def _with_payload(exc: "ClaudeError", payload: Optional[dict]) -> "ClaudeError":
+    """把 subtype / errors / cost_usd / payload 掛在例外上，呼叫端可依原因給處理建議（例如預算用完）。"""
+    payload = payload or {}
+    exc.payload = payload
+    exc.subtype = str(payload.get("subtype") or "")
+    errs = payload.get("errors") or []
+    exc.errors = [str(e) for e in errs] if isinstance(errs, list) else [str(errs)]
+    try:
+        exc.cost_usd = float(payload.get("total_cost_usd") or 0.0)
+    except (TypeError, ValueError):
+        exc.cost_usd = 0.0
+    return exc
 
 
 def _result_from(payload: dict, stdout: str, stderr: str, *, redact: bool = False) -> ClaudeResult:

@@ -9,6 +9,9 @@
 - `docs/QUICKSTART.md`：給陌生人的 5 分鐘上手（它是什麼／不是什麼、三種安裝方式、最小範例、命令列、常見錯誤、使用聲明）。
   README 開頭加「教學從這裡開始」；README、新手教學、快速上手都附 GitHub repo、Releases、Issues 連結。
 
+### Fixed
+- claude 非零結束時（例如超過 `--max-budget-usd`：exit 1、stderr 空白），錯誤訊息改從 stdout 最後的 result JSON 讀出原因（subtype、errors、已花費）；`ClaudeError` 帶 `subtype`／`errors`／`cost_usd`／`payload`。隔離模式只附 subtype。
+
 ## [0.5.1] - 2026-11-23
 
 ### Changed

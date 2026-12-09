@@ -280,6 +280,20 @@ class TestFailureClassification(BaseCase):
             with self.assertRaises(cs.ClaudeAuthError):
                 cs.ask("hi")
 
+    def test_nonzero_exit_reports_json_reason_from_stdout(self):
+        # 超過 --max-budget-usd：exit 1、stderr 空，原因只在 stdout 的 JSON 裡
+        out = json.dumps({"is_error": True, "subtype": "error_max_budget_usd", "total_cost_usd": 0.51,
+                          "errors": ["Reached maximum budget ($0.5)"]})
+        with mock.patch.object(cs.subprocess, "run") as run:
+            run.return_value = completed(stdout=out, returncode=1)
+            with self.assertRaises(cs.ClaudeError) as ctx:
+                cs.ask("hi")
+        e = ctx.exception
+        self.assertNotIsInstance(e, cs.ClaudeAuthError)
+        self.assertEqual(e.subtype, "error_max_budget_usd")
+        self.assertAlmostEqual(e.cost_usd, 0.51)
+        self.assertIn("Reached maximum budget", str(e))
+
     def test_unparseable_json_becomes_call_failure(self):
         with mock.patch.object(cs.subprocess, "run") as run:
             run.return_value = completed("this is not json")
